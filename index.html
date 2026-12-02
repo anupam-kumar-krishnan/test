@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Welcome Back — Sign In</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --navy-950: #020617;
+      --navy-900: #0F172A;
+      --navy-800: #1E293B;
+      --navy-600: #475569;
+      --accent: #0369A1;
+      --accent-light: #0EA5E9;
+    }
+
+    html, body {
+      height: 100%;
+    }
+
+    body {
+      font-family: 'Open Sans', sans-serif;
+      background: linear-gradient(180deg, #020617 0%, #0F172A 30%, #1E3A5F 55%, #7FA8D9 78%, #E8F0FA 100%);
+      background-attachment: fixed;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Decorative blurred orbs */
+    .orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(90px);
+      opacity: 0.35;
+      pointer-events: none;
+      z-index: 0;
+      animation: float 12s ease-in-out infinite alternate;
+    }
+    .orb-1 {
+      width: 420px; height: 420px;
+      background: radial-gradient(circle, #0EA5E9, transparent 70%);
+      top: -120px; left: -100px;
+    }
+    .orb-2 {
+      width: 380px; height: 380px;
+      background: radial-gradient(circle, #1D4ED8, transparent 70%);
+      bottom: -100px; right: -80px;
+      animation-delay: -6s;
+    }
+    .orb-3 {
+      width: 300px; height: 300px;
+      background: radial-gradient(circle, #38BDF8, transparent 70%);
+      top: 40%; right: 15%;
+      opacity: 0.18;
+      animation-delay: -3s;
+    }
+
+    @keyframes float {
+      from { transform: translate(0, 0) scale(1); }
+      to   { transform: translate(40px, -30px) scale(1.08); }
+    }
+
+    /* Login card */
+    .login-card {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 420px;
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 24px;
+      padding: 48px 40px 40px;
+      box-shadow:
+        0 24px 60px rgba(2, 6, 23, 0.35),
+        inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      animation: rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(32px) scale(0.98); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .logo {
+      width: 56px;
+      height: 56px;
+      margin: 0 auto 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #0EA5E9, #0369A1);
+      border-radius: 16px;
+      box-shadow: 0 8px 24px rgba(3, 105, 161, 0.45);
+    }
+    .logo svg { width: 28px; height: 28px; }
+
+    .login-card h1 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 26px;
+      font-weight: 600;
+      color: #FFFFFF;
+      text-align: center;
+      letter-spacing: -0.02em;
+      text-shadow: 0 1px 2px rgba(2, 6, 23, 0.3);
+    }
+
+    .login-card .subtitle {
+      margin-top: 8px;
+      text-align: center;
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.85);
+      margin-bottom: 32px;
+    }
+
+    /* Inputs */
+    .field {
+      position: relative;
+      margin-bottom: 20px;
+    }
+
+    .field label {
+      display: block;
+      font-family: 'Poppins', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.9);
+      margin-bottom: 8px;
+      letter-spacing: 0.02em;
+    }
+
+    .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .input-wrap > svg {
+      position: absolute;
+      left: 14px;
+      width: 18px;
+      height: 18px;
+      color: var(--navy-600);
+      pointer-events: none;
+      transition: color 200ms ease;
+      flex-shrink: 0;
+    }
+
+    .field input {
+      width: 100%;
+      padding: 14px 14px 14px 44px;
+      font-family: 'Open Sans', sans-serif;
+      font-size: 15px;
+      color: #0F172A;
+      background: rgba(255, 255, 255, 0.95);
+      border: 1.5px solid rgba(255, 255, 255, 0.5);
+      border-radius: 12px;
+      outline: none;
+      transition: border-color 200ms ease, box-shadow 200ms ease, background 200ms ease;
+    }
+
+    .field input::placeholder {
+      color: #94A3B8;
+    }
+
+    .field input:focus {
+      background: #FFFFFF;
+      border-color: var(--accent-light);
+      box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.25);
+    }
+
+    .input-wrap:focus-within > svg {
+      color: var(--accent);
+    }
+
+    .toggle-pw {
+      position: absolute;
+      right: 10px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--navy-600);
+      padding: 6px;
+      display: flex;
+      align-items: center;
+      border-radius: 8px;
+      transition: color 200ms ease, background 200ms ease;
+    }
+    .toggle-pw:hover {
+      color: var(--accent);
+      background: rgba(3, 105, 161, 0.08);
+    }
+    .toggle-pw svg { position: static; width: 18px; height: 18px; color: inherit; }
+
+    /* Options row */
+    .options {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 28px;
+      font-size: 13.5px;
+    }
+
+    .remember {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: rgba(255, 255, 255, 0.9);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .remember input {
+      appearance: none;
+      width: 17px;
+      height: 17px;
+      border: 1.5px solid rgba(255, 255, 255, 0.6);
+      border-radius: 5px;
+      background: rgba(255, 255, 255, 0.15);
+      cursor: pointer;
+      position: relative;
+      transition: all 200ms ease;
+      flex-shrink: 0;
+    }
+    .remember input:checked {
+      background: var(--accent-light);
+      border-color: var(--accent-light);
+    }
+    .remember input:checked::after {
+      content: '';
+      position: absolute;
+      left: 4.5px;
+      top: 1.5px;
+      width: 5px;
+      height: 9px;
+      border: solid #fff;
+      border-width: 0 2px 2px 0;
+      transform: rotate(45deg);
+    }
+    .remember input:focus-visible {
+      box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.4);
+    }
+
+    .forgot {
+      color: #BAE6FD;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 200ms ease;
+    }
+    .forgot:hover { color: #FFFFFF; text-decoration: underline; }
+
+    /* Button */
+    .login-btn {
+      width: 100%;
+      padding: 15px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: #FFFFFF;
+      background: linear-gradient(135deg, #0EA5E9 0%, #0369A1 100%);
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: transform 200ms ease, box-shadow 200ms ease, filter 200ms ease;
+      box-shadow: 0 8px 24px rgba(3, 105, 161, 0.4);
+    }
+    .login-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 32px rgba(3, 105, 161, 0.55);
+      filter: brightness(1.08);
+    }
+    .login-btn:active:not(:disabled) {
+      transform: translateY(0);
+    }
+    .login-btn:focus-visible {
+      outline: none;
+      box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.4), 0 8px 24px rgba(3, 105, 161, 0.4);
+    }
+    .login-btn:disabled {
+      cursor: not-allowed;
+      opacity: 0.75;
+    }
+
+    .login-btn::after {
+      content: '';
+      position: absolute;
+      top: 0; left: -80%;
+      width: 50%; height: 100%;
+      background: linear-gradient(105deg, transparent, rgba(255,255,255,0.35), transparent);
+      transform: skewX(-20deg);
+      transition: left 500ms ease;
+    }
+    .login-btn:hover:not(:disabled)::after {
+      left: 130%;
+    }
+
+    /* Footer */
+    .signup {
+      margin-top: 28px;
+      text-align: center;
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.85);
+    }
+    .signup a {
+      color: #FFFFFF;
+      font-weight: 600;
+      text-decoration: none;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.5);
+      transition: border-color 200ms ease;
+    }
+    .signup a:hover { border-bottom-color: #FFFFFF; }
+
+    /* Error message */
+    .error-msg {
+      display: none;
+      margin-bottom: 16px;
+      padding: 10px 14px;
+      background: rgba(239, 68, 68, 0.15);
+      border: 1px solid rgba(239, 68, 68, 0.5);
+      border-radius: 10px;
+      color: #FCA5A5;
+      font-size: 13.5px;
+      text-align: center;
+    }
+    .error-msg.visible { display: block; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .login-card, .orb { animation: none; }
+      .login-btn::after { display: none; }
+    }
+
+    @media (max-width: 480px) {
+      .login-card { padding: 36px 24px 32px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <main class="login-card">
+    <div class="logo" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 2 2 7l10 5 10-5-10-5z"/>
+        <path d="M2 17l10 5 10-5"/>
+        <path d="M2 12l10 5 10-5"/>
+      </svg>
+    </div>
+
+    <h1>Welcome Back</h1>
+    <p class="subtitle">Sign in to your account to continue</p>
+
+    <div class="error-msg" id="errorMsg" role="alert"></div>
+
+    <form id="loginForm" novalidate>
+      <div class="field">
+        <label for="email">Email Address</label>
+        <div class="input-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="4" width="20" height="16" rx="2"/>
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+          </svg>
+          <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" required />
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="password">Password</label>
+        <div class="input-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="11" width="18" height="11" rx="2"/>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+          </svg>
+          <input type="password" id="password" name="password" placeholder="Enter your password" autocomplete="current-password" required />
+          <button type="button" class="toggle-pw" id="togglePw" aria-label="Toggle password visibility">
+            <svg id="eyeOpen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+            <svg id="eyeClosed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none">
+              <path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/>
+              <path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c6.5 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/>
+              <path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3.5 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/>
+              <line x1="2" x2="22" y1="2" y2="22"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="options">
+        <label class="remember">
+          <input type="checkbox" id="remember" name="remember" />
+          Remember me
+        </label>
+        <a href="#" class="forgot">Forgot password?</a>
+      </div>
+
+      <button type="submit" class="login-btn" id="loginBtn">Sign In</button>
+    </form>
+
+    <p class="signup">Don't have an account? <a href="#">Sign up</a></p>
+  </main>
+
+  <script>
+    const form = document.getElementById('loginForm');
+    const email = document.getElementById('email');
+    const password = document.getElementById('password');
+    const errorMsg = document.getElementById('errorMsg');
+    const loginBtn = document.getElementById('loginBtn');
+    const togglePw = document.getElementById('togglePw');
+    const eyeOpen = document.getElementById('eyeOpen');
+    const eyeClosed = document.getElementById('eyeClosed');
+
+    togglePw.addEventListener('click', () => {
+      const show = password.type === 'password';
+      password.type = show ? 'text' : 'password';
+      eyeOpen.style.display = show ? 'none' : 'block';
+      eyeClosed.style.display = show ? 'block' : 'none';
+      togglePw.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+      password.focus();
+    });
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      errorMsg.classList.remove('visible');
+
+      if (!email.value.trim() || !password.value) {
+        showError('Please fill in all fields.');
+        return;
+      }
+      const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailPattern.test(email.value.trim())) {
+        showError('Please enter a valid email address.');
+        email.focus();
+        return;
+      }
+
+      loginBtn.disabled = true;
+      loginBtn.textContent = 'Signing in…';
+
+      // Simulate async login — replace with real API call
+      setTimeout(() => {
+        loginBtn.disabled = false;
+        loginBtn.textContent = 'Sign In';
+        showError('Invalid email or password.');
+      }, 1200);
+    });
+
+    function showError(msg) {
+      errorMsg.textContent = msg;
+      errorMsg.classList.add('visible');
+    }
+  </script>
+</body>
+</html>

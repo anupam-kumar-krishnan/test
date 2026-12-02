@@ -1,0 +1,10 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: var(--font-inter), sans-serif;
+  --font-body: var(--font-inter), sans-serif;
+}
+
+body {
+  font-family: var(--font-display);
+}
